@@ -39,6 +39,10 @@ body {
   font-weight: 500;
   line-height: var(--body-line-height);
   letter-spacing: var(--body-letter-spacing);
+
+  /* source pins Inter's optical size and turns off contextual alternates site-wide */
+  font-feature-settings: "calt" 0;
+  font-variation-settings: "opsz" 14;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -46,8 +50,20 @@ body.appear {
   display: block;
 }
 
+/* header = promo bar + nav pills; reserve its height to avoid layout shift */
 header {
-  height: var(--nav-height);
+  min-height: var(--header-height);
+}
+
+/* desktop: page content starts under the transparent header, like the source (y=10) */
+@media (width >= 1200px) {
+  header {
+    height: var(--header-height);
+  }
+
+  header + main {
+    margin-top: calc(10px - var(--header-height));
+  }
 }
 
 header .header,
@@ -247,7 +263,8 @@ main .section:is(.dark, .black) button.button.secondary:focus-visible {
     width: auto;
   }
 
-  .default-content-wrapper > p.button-wrapper {
+  .default-content-wrapper p.button-wrapper,
+  .default-content-wrapper > .prosemirror-editor:has(.button-wrapper) {
     display: inline-flex;
     margin-right: 4px;
   }
@@ -288,29 +305,74 @@ main > .section:not([class*="-container"]) {
 }
 
 /* hero lead paragraph under the display headline */
-main .default-content-wrapper > h1 + p {
+main .default-content-wrapper:has(h1) p:not(:has(a)) {
   max-width: 640px;
-  margin-bottom: 32px;
-  font-size: var(--body-font-size-l);
+  margin-bottom: 16px;
+
+  /* source text-sub-small: 26px mobile, 28px from 900px, 32px from 1440px */
+  font-size: 26px;
   font-weight: 600;
-  line-height: 1.143;
-  letter-spacing: -1px;
+  line-height: 1.077;
+  letter-spacing: -1.5px;
 }
 
+@media (width >= 900px) {
+  main .default-content-wrapper:has(h1) p:not(:has(a)) {
+    font-size: 28px;
+    line-height: 1.071;
+  }
+}
+
+@media (width >= 1280px) {
+  main .default-content-wrapper:has(h1) p:not(:has(a)) {
+    letter-spacing: -1.25px;
+  }
+}
+
+@media (width >= 1440px) {
+  main .default-content-wrapper:has(h1) p:not(:has(a)) {
+    font-size: 32px;
+    line-height: 1.063;
+    letter-spacing: -1.75px;
+  }
+}
+
+/* the editor-safe selectors below target different elements, so their specificity order does not matter */
+/* stylelint-disable no-descending-specificity */
+
 /* eyebrow: the short label above a section heading, with a colored square */
-main .default-content-wrapper > p:has(+ h2),
-main .cards-resource-container > .default-content-wrapper:first-child > p:only-child {
-  margin-bottom: 32px;
+main .default-content-wrapper:has(h2) > p:first-child:not(:has(a)),
+main .default-content-wrapper:has(h2) > .prosemirror-editor:first-child p:not(:has(a)),
+main .cards-resource-container > .default-content-wrapper:first-child p {
+  margin-bottom: 24px;
   font-family: var(--heading-font-family);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
-  line-height: 24px;
+  line-height: 21px;
   letter-spacing: 0.25px;
   text-transform: uppercase;
 }
 
-main .default-content-wrapper > p:has(+ h2)::before,
-main .cards-resource-container > .default-content-wrapper:first-child > p:only-child::before {
+@media (width >= 768px) {
+  main .default-content-wrapper:has(h2) > p:first-child:not(:has(a)),
+  main .default-content-wrapper:has(h2) > .prosemirror-editor:first-child p:not(:has(a)),
+  main .cards-resource-container > .default-content-wrapper:first-child p {
+    margin-bottom: 32px;
+  }
+}
+
+@media (width >= 1280px) {
+  main .default-content-wrapper:has(h2) > p:first-child:not(:has(a)),
+  main .default-content-wrapper:has(h2) > .prosemirror-editor:first-child p:not(:has(a)),
+  main .cards-resource-container > .default-content-wrapper:first-child p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+main .default-content-wrapper:has(h2) > p:first-child:not(:has(a))::before,
+main .default-content-wrapper:has(h2) > .prosemirror-editor:first-child p:not(:has(a))::before,
+main .cards-resource-container > .default-content-wrapper:first-child p::before {
   content: '';
   display: inline-block;
   width: 10px;
@@ -319,9 +381,11 @@ main .cards-resource-container > .default-content-wrapper:first-child > p:only-c
   background-color: var(--accent-color);
 }
 
-main .cards-resource-container > .default-content-wrapper:first-child > p:only-child::before {
+main .cards-resource-container > .default-content-wrapper:first-child p::before {
   background-color: var(--nr-ember);
 }
+
+/* stylelint-enable no-descending-specificity */
 
 /* heading + CTA bands: CTA sits at the right edge on desktop */
 @media (width >= 900px) {
@@ -330,26 +394,28 @@ main .cards-resource-container > .default-content-wrapper:first-child > p:only-c
     letter-spacing: -3.5px;
   }
 
-  main > .section:not([class*="-container"]) > .default-content-wrapper:has(> h2 + .button-wrapper) {
+  main > .section:not([class*="-container"]) > .default-content-wrapper:has(h2):has(.button-wrapper) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 32px;
     align-items: center;
   }
 
-  main > .section:not([class*="-container"]) > .default-content-wrapper:has(> h2 + .button-wrapper) > * {
+  main > .section:not([class*="-container"]) > .default-content-wrapper:has(h2):has(.button-wrapper) > * {
     grid-column: 1;
   }
 
-  main > .section:not([class*="-container"]) > .default-content-wrapper:has(> h2 + .button-wrapper) > h2 {
+  main > .section:not([class*="-container"]) > .default-content-wrapper:has(h2):has(.button-wrapper) h2 {
     max-width: 800px;
+    margin-bottom: 0;
   }
 
-  main > .section:not([class*="-container"]) > .default-content-wrapper:has(> h2 + .button-wrapper) > .button-wrapper {
+  main > .section:not([class*="-container"]) > .default-content-wrapper:has(h2):has(.button-wrapper) > .button-wrapper,
+  main > .section:not([class*="-container"]) > .default-content-wrapper:has(h2):has(.button-wrapper) > .prosemirror-editor:has(.button-wrapper) {
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: end;
-    margin-bottom: 24px;
+    margin-bottom: 0;
   }
 }
 
@@ -397,9 +463,10 @@ main .section.light-blue h2 {
 }
 
 /* figure label under a CTA (e.g. "Visibility across AI and traditional apps") */
-main .section.dark > .default-content-wrapper > .button-wrapper ~ p:last-child {
+main .section.dark > .default-content-wrapper:has(.button-wrapper) > p:last-child:not(:has(a)),
+main .section.dark > .default-content-wrapper:has(.button-wrapper) > .prosemirror-editor:last-child p:not(:has(a)) {
   grid-column: 1 / -1;
-  margin: 48px calc(-1 * var(--content-padding)) calc(-1 * var(--section-padding));
+  margin: 60px calc(-1 * var(--content-padding)) calc(-1 * var(--section-padding));
   border-top: 1px solid rgb(229 228 216 / 20%);
   padding: 12px var(--content-padding);
   color: rgb(229 228 216 / 67%);
@@ -410,54 +477,173 @@ main .section.dark > .default-content-wrapper > .button-wrapper ~ p:last-child {
   text-transform: uppercase;
 }
 
-/* logo band caption (mobile first; desktop padding below) */
-main > .section.dark.split > .default-content-wrapper {
-  padding-top: 48px;
+@media (width >= 900px) {
+  main .section.dark > .default-content-wrapper:has(.button-wrapper) > p:last-child:not(:has(a)),
+  main .section.dark > .default-content-wrapper:has(.button-wrapper) > .prosemirror-editor:last-child p:not(:has(a)) {
+    margin-top: 108px;
+  }
 }
 
-/* section metadata: split (default content beside the block) */
-@media (width >= 900px) {
-  main > .section.split {
+/* logo band caption (mobile first; desktop padding below) */
+main > .section.dark.split > .default-content-wrapper {
+  padding-top: 38px;
+}
+
+/* hero split: 120px top padding on mobile/tablet, like the source */
+main > .section.split:first-child:not(.dark) {
+  padding-top: 120px;
+}
+
+/* the first section clears the overlapping desktop header (source: 132px top padding) */
+@media (width >= 1200px) {
+  main > .section:first-child {
+    padding-top: calc(var(--header-height) - 10px);
+  }
+
+  /* hero split, stacked: headline wraps at the split column width; 96px + 32px before the block */
+  main > .section.split:not(.dark) > .default-content-wrapper {
+    max-width: 816px;
+    margin-left: 0;
+    padding-bottom: 96px;
+  }
+
+  main > .section.split:not(.dark) > .default-content-wrapper + div {
+    margin-top: 32px;
+  }
+
+  main > .section.split:not(.dark) > .default-content-wrapper > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* section metadata: split (default content beside the block)
+   hero split stays stacked until 1280px, like the source; text bottom-aligned beside the block */
+@media (width >= 1280px) {
+  main > .section.split:not(.dark) {
     display: grid;
     grid-template-columns: minmax(0, 816fr) minmax(0, 568fr);
     column-gap: 24px;
-    align-items: center;
+    align-items: end;
     padding-left: var(--content-padding);
   }
 
-  main > .section.split > div {
+  main > .section.split:first-child:not(.dark) {
+    padding-top: 0;
+  }
+
+  main > .section.split:not(.dark) > div {
     max-width: none;
     margin: 0;
     padding: 0;
   }
 
-  /* logo band: fixed caption column beside a full-bleed marquee */
-  main > .section.dark.split {
-    grid-template-columns: 288px minmax(0, 1fr);
-    column-gap: 0;
-    align-items: stretch;
-    padding-left: 0;
+  main > .section.split:not(.dark) > .default-content-wrapper {
+    padding-bottom: 96px;
   }
 
-  main > .section.dark.split > .default-content-wrapper {
-    padding: 72px 24px 8px 64px;
+  main > .section.split:not(.dark) > .default-content-wrapper + div {
+    margin-top: 0;
   }
 }
 
+/* logo band: fixed caption column beside a full-bleed marquee from 900px */
+@media (width >= 900px) {
+  main > .section.dark.split {
+    display: grid;
+    grid-template-columns: 288px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  main > .section.dark.split > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* caption on top, Customers CTA pinned to the bottom of the 296px band */
+  main > .section.dark.split > .default-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    padding: 70px 24px 24px 64px;
+  }
+}
+
+/* stylelint-disable no-descending-specificity -- logo-band copy and the dark-band caption are different paragraphs */
+
 /* logo band caption */
-main > .section.dark.split > .default-content-wrapper > p:first-child {
-  margin-bottom: 24px;
+main > .section.dark.split > .default-content-wrapper p:not(:has(a)) {
+  margin-bottom: 32px;
   font-size: 24px;
   font-weight: 640;
   line-height: 1.12;
   letter-spacing: -1.32px;
 }
 
-main > .section.dark.split > .default-content-wrapper > p:not(:first-child) {
-  font-size: var(--body-font-size-s);
-  line-height: 20px;
+/* Customers CTA: full-width dark pill on mobile, compact pill on desktop (source btn-quad) */
+main > .section.dark.split > .default-content-wrapper p:has(a) {
+  margin: 0;
 }
 
-main > .section.dark.split > .default-content-wrapper > p:not(:first-child) a:any-link::after {
-  content: ' →';
+main > .section.dark.split > .default-content-wrapper p:has(a) a:any-link {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 64px;
+  padding: 0 31px;
+  border-radius: 36px;
+  background-color: #151b20;
+  color: var(--nr-sand);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  text-decoration: none;
+  white-space: nowrap;
 }
+
+@media (width >= 900px) {
+  main > .section.dark.split > .default-content-wrapper p:not(:has(a)) {
+    margin-bottom: 24px;
+  }
+
+  main > .section.dark.split > .default-content-wrapper > p:has(a),
+  main > .section.dark.split > .default-content-wrapper > .prosemirror-editor:has(a) {
+    margin-top: auto;
+  }
+
+  main > .section.dark.split > .default-content-wrapper p:has(a) a:any-link {
+    display: inline-flex;
+    width: auto;
+    background-color: transparent;
+    font-size: 15px;
+    letter-spacing: -0.5px;
+  }
+
+  main > .section.dark.split > .default-content-wrapper p:has(a) a:any-link:hover {
+    background-color: var(--nr-gray-dark);
+  }
+}
+
+/* stylelint-enable no-descending-specificity */
+
+/* page-colour gaps the source leaves around the light-blue band and after the logo strip */
+main > .section.light-blue,
+main > .section.dark.split + .section.dark {
+  margin-top: 24px;
+}
+
+main > .section.light-blue {
+  margin-bottom: 24px;
+}
+
+@media (width >= 900px) {
+  main > .section.light-blue,
+  main > .section.dark.split + .section.dark {
+    margin-top: 48px;
+  }
+
+  main > .section.light-blue {
+    margin-bottom: 48px;
+  }
+}
+

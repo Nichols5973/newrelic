@@ -52,18 +52,37 @@ export default function decorate(block) {
   track.className = 'cards-ticker-track';
   track.append(ul);
 
+  block.replaceChildren(track);
+
   if (ul.children.length > 1 && !isInEditor()) {
-    const clone = ul.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.querySelectorAll('*').forEach((el) => {
+    const template = ul.cloneNode(true);
+    template.setAttribute('aria-hidden', 'true');
+    template.querySelectorAll('*').forEach((el) => {
       [...el.attributes].forEach(({ name }) => {
         if (name.startsWith('data-aue-') || name.startsWith('data-richtext-')) el.removeAttribute(name);
       });
     });
-    clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
-    track.append(clone);
-    block.classList.add('is-animated');
-  }
+    template.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
 
-  block.replaceChildren(track);
+    // The track holds 2k identical lists and animates by -50% (k lists). Each half must be at
+    // least as wide as the block, otherwise a gap shows at the right edge on wide screens.
+    let repeat = 0;
+    const fill = () => {
+      const period = ul.getBoundingClientRect().width;
+      const needed = period > 0 ? Math.max(1, Math.ceil(block.clientWidth / period)) : 1;
+      if (needed === repeat) return;
+      repeat = needed;
+      track.querySelectorAll('.cards-ticker-list[aria-hidden="true"]').forEach((el) => el.remove());
+      for (let i = 1; i < repeat * 2; i += 1) track.append(template.cloneNode(true));
+      block.style.setProperty('--cards-ticker-repeat', repeat);
+    };
+
+    fill();
+    block.classList.add('is-animated');
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(() => fill());
+      observer.observe(block);
+      observer.observe(ul);
+    }
+  }
 }

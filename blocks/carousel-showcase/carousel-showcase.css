@@ -227,7 +227,8 @@
   }
 }
 
-@media (width >= 900px) {
+/* beside the headline (split section) from 1280px, like the source */
+@media (width >= 1280px) {
   .carousel-showcase {
     justify-content: flex-end;
     height: 900px;
@@ -243,9 +244,7 @@
   .carousel-showcase .carousel-showcase-controls {
     top: 40px;
   }
-}
 
-@media (width >= 1280px) {
   .carousel-showcase .carousel-showcase-slide-content :is(h1, h2, h3, h4, h5, h6) {
     font-size: 16px;
     line-height: 1.375;

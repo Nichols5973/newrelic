@@ -15,8 +15,8 @@
   --nr-ember: #ff7f4d;
   --nr-gray-dark: #383f45;
 
-  /* semantic colors */
-  --background-color: var(--nr-sand);
+  /* semantic colors (the source paints its page wrapper sand-light) */
+  --background-color: var(--nr-sand-light);
   --text-color: var(--nr-midnight);
   --text-color-inverse: var(--nr-sand-light);
   --link-color: var(--nr-midnight);
@@ -64,6 +64,15 @@
   --content-padding: 20px;
   --section-padding: 48px;
   --nav-height: 78px;
+
+  /* promo bar + nav pills (mobile); desktop value below */
+  --header-height: 128px;
+}
+
+@media (width >= 1200px) {
+  :root {
+    --header-height: 142px;
+  }
 }
 
 @media (width >= 900px) {
@@ -73,8 +82,8 @@
     --body-font-size-s: 15px;
     --body-font-size-xs: 13px;
 
-    /* 132px at the source's 1440px layout; scales down so it never runs into the hero carousel */
-    --heading-font-size-xxl: clamp(60px, 9.17vw, 132px);
+    /* source display headline: 132px stacked, 112px in the 1280-1439px split, 132px from 1440px */
+    --heading-font-size-xxl: 132px;
     --heading-font-size-xl: 56px;
     --heading-font-size-l: 44px;
     --heading-font-size-m: 28px;
@@ -85,5 +94,11 @@
     --button-font-size: 18px;
     --content-padding: 32px;
     --section-padding: 96px;
+  }
+}
+
+@media (width >= 1280px) and (width < 1440px) {
+  :root {
+    --heading-font-size-xxl: 112px;
   }
 }

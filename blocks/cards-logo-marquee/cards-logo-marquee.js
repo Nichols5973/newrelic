@@ -55,8 +55,9 @@ export default function decorate(block) {
   track.className = 'cards-logo-marquee-track';
   track.append(ul);
 
-  // Authors enter each logo once; a hidden clone makes the scroll loop seamless.
-  // Skip the clone in Universal Editor so authors only see editable items.
+  // Authors enter each logo once; hidden clones make the scroll loop seamless.
+  // Two clones (three sets, like the source) keep wide viewports filled.
+  // Skip the clones in Universal Editor so authors only see editable items.
   if (ul.children.length > 1 && !isInEditor()) {
     const clone = ul.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
@@ -66,13 +67,15 @@ export default function decorate(block) {
       });
     });
     clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
-    track.append(clone);
+    track.append(clone, clone.cloneNode(true));
     block.classList.add('is-animated');
 
-    // Keep the source's constant scroll speed whatever the logo count or card width.
+    // Scroll exactly one set at the source's constant speed, whatever the logo count or card width.
     const setDuration = () => {
       const { width } = ul.getBoundingClientRect();
-      if (width) block.style.setProperty('--cards-logo-marquee-duration', `${(width / SCROLL_SPEED).toFixed(3)}s`);
+      if (!width) return;
+      block.style.setProperty('--cards-logo-marquee-distance', `-${width.toFixed(3)}px`);
+      block.style.setProperty('--cards-logo-marquee-duration', `${(width / SCROLL_SPEED).toFixed(3)}s`);
     };
     if (window.ResizeObserver) new ResizeObserver(setDuration).observe(ul);
   }

@@ -99,7 +99,9 @@
 
 @keyframes cards-logo-marquee-scroll {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+
+  /* one set of logos; the track holds three (JS sets the exact px distance) */
+  to { transform: translateX(var(--cards-logo-marquee-distance, -33.3333%)); }
 }
 
 @media (width >= 900px) {

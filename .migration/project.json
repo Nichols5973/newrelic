@@ -2,10 +2,10 @@
   "type": "xwalk",
   "sites": {
     "newrelic": {
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json",
       "previewOrg": "Nichols5973",
       "previewSite": "newrelic",
-      "contentHostUrl": "author-p130360-e1272151.adobeaemcloud.com",
-      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+      "contentHostUrl": "author-p130360-e1272151.adobeaemcloud.com"
     }
   }
 }

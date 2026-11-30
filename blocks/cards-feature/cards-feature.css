@@ -53,10 +53,14 @@
 .cards-feature .cards-feature-card-body :is(h2, h3, h4, h5, h6) {
   margin: 0;
   font-family: var(--body-font-family);
-  font-size: var(--body-font-size-l);
+
+  /* source text-body-large scale; literal because --body-font-size-l steps at different widths */
+  font-size: 22px;
   font-weight: 500;
   line-height: 24px;
   letter-spacing: -1px;
+  font-feature-settings: "calt" 0;
+  font-variation-settings: "opsz" 14;
   color: #898e91;
 }
 
@@ -91,7 +95,23 @@
   }
 }
 
-@media (width >= 1680px) {
+@media (width >= 1280px) {
+  .cards-feature .cards-feature-card-body p,
+  .cards-feature .cards-feature-card-body :is(h2, h3, h4, h5, h6) {
+    font-size: 18px;
+    line-height: 21px;
+  }
+}
+
+@media (width >= 1440px) {
+  .cards-feature .cards-feature-card-body p,
+  .cards-feature .cards-feature-card-body :is(h2, h3, h4, h5, h6) {
+    font-size: 21px;
+    line-height: 24px;
+  }
+}
+
+@media (width >= 1632px) {
   /* source widens the gutter to 64px; the wrapper supplies 32px */
   .cards-feature {
     padding: 0 32px;

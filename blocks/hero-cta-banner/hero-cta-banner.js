@@ -82,6 +82,14 @@ export default function decorate(block) {
       next = following;
     }
     if (footer.children.length) content.append(footer);
+
+    // a link alone in its paragraph is the banner CTA; buttonize it if authoring didn't
+    footer.querySelectorAll('p a[href]').forEach((a) => {
+      const p = a.closest('p');
+      if (a.classList.contains('button') || p.textContent.trim() !== a.textContent.trim()) return;
+      a.classList.add('button', 'primary');
+      p.classList.add('button-wrapper');
+    });
   }
 
   optimizePictures(bg);

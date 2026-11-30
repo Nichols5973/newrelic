@@ -2,6 +2,8 @@
 
 /* full-bleed band: cancel the section's inline padding (source container has none) */
 .cards-ticker {
+  --cards-ticker-duration: 52s;
+
   margin-inline: calc(-1 * var(--content-padding));
 
   /* source adds a 24px item margin below 992px, giving a 121px band on mobile */
@@ -22,9 +24,11 @@
   width: max-content;
 }
 
-/* one list = one loop period, so -50% lands exactly on the clone; ~41px/s like the source */
+/* one list = one loop period; JS keeps 2k lists so -50% lands on an identical copy.
+   --cards-ticker-duration is one period at ~41px/s like the source; scaled by k. */
 .cards-ticker.is-animated .cards-ticker-track {
-  animation: cards-ticker-scroll 52s linear infinite;
+  animation: cards-ticker-scroll linear infinite;
+  animation-duration: calc(var(--cards-ticker-duration) * var(--cards-ticker-repeat, 1));
   will-change: transform;
 }
 
@@ -105,10 +109,8 @@
   .cards-ticker {
     font-size: 16px;
     line-height: 1.375;
-  }
 
-  .cards-ticker.is-animated .cards-ticker-track {
-    animation-duration: 43s;
+    --cards-ticker-duration: 43s;
   }
 }
 
@@ -116,10 +118,8 @@
   .cards-ticker {
     font-size: var(--body-font-size-m);
     line-height: var(--body-line-height);
-  }
 
-  .cards-ticker.is-animated .cards-ticker-track {
-    animation-duration: 48s;
+    --cards-ticker-duration: 48s;
   }
 }
 

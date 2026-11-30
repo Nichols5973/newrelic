@@ -134,7 +134,7 @@ main > .section.cards-resource-container {
   text-transform: uppercase;
 }
 
-/* arrows: solid midnight discs with a sand arrow */
+/* arrows: solid midnight discs with a sand arrow; the source keeps them solid at either end */
 .cards-resource .cards-resource-controls {
   display: flex;
   gap: 4px;
@@ -157,7 +157,6 @@ main > .section.cards-resource-container {
   background-size: 62px;
   color: var(--nr-sand);
   cursor: pointer;
-  transition: opacity 0.2s ease;
 }
 
 .cards-resource .cards-resource-prev {
@@ -171,13 +170,17 @@ main > .section.cards-resource-container {
 .cards-resource .cards-resource-prev:disabled,
 .cards-resource .cards-resource-next:disabled {
   cursor: default;
-  opacity: 0.5;
 }
 
-/* "View all" link that follows the block: green pill on the arrows row */
+/*
+ * "View all" link that follows the block: green pill on the arrows row.
+ * The wrapper is as tall as the arrows and pulled up by that height, so it adds no height.
+ */
 main .cards-resource-container > .default-content-wrapper:last-child {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  height: 64px;
   margin-top: -64px;
   pointer-events: none;
 }
@@ -193,6 +196,7 @@ main .cards-resource-container > .default-content-wrapper:last-child a:any-link 
   justify-content: center;
   height: 64px;
   padding: 0 48px;
+  border: 1px solid var(--nr-midnight);
   border-radius: 9999px;
   background-color: var(--accent-color);
   color: var(--nr-midnight);
@@ -231,7 +235,8 @@ main .cards-resource-container > .default-content-wrapper:last-child a:any-link:
   }
 
   main .cards-resource-container > .default-content-wrapper:last-child {
-    margin-top: -65px;
+    height: 66px;
+    margin-top: -66px;
   }
 }
 

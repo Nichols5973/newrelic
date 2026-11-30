@@ -1,5 +1,5 @@
 /* full-bleed band: the source block spans the viewport (nr-fluid-container max-width 100%, no padding) */
-.tabs-image-toggle-container .tabs-image-toggle-wrapper {
+main > .section > .tabs-image-toggle-wrapper {
   max-width: none;
   padding: 0;
 }

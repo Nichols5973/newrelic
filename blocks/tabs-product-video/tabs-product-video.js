@@ -199,6 +199,11 @@ export default function decorate(block) {
 
   const panels = [];
   const tabs = [];
+  // below 900px the products are a swipe carousel (all cards in one scroll track, like the source)
+  const desktop = window.matchMedia('(width >= 900px)');
+  const track = document.createElement('div');
+  track.className = 'tabs-product-video-track';
+  let active = 0;
 
   const updateScrollArrows = () => {
     const max = tablist.scrollWidth - tablist.clientWidth;
@@ -215,13 +220,23 @@ export default function decorate(block) {
     panel.querySelector('video')?.play().catch(() => {});
   };
 
-  const activate = (index, { focus = false } = {}) => {
+  const activate = (index, { focus = false, scroll = true } = {}) => {
     const i = (index + panels.length) % panels.length;
+    active = i;
+    const carousel = !desktop.matches;
     panels.forEach((p, n) => {
-      p.setAttribute('aria-hidden', n !== i);
+      // in the swipe carousel every card stays visible, so none is hidden from assistive tech
+      p.setAttribute('aria-hidden', carousel ? false : n !== i);
       if (n !== i) p.querySelector('video')?.pause();
     });
     loadPlayer(panels[i]);
+    if (carousel) {
+      // the next card peeks into view, so its player loads too
+      if (panels[i + 1]) loadPlayer(panels[i + 1]);
+      if (scroll) {
+        track.scrollTo({ left: panels[i].offsetLeft - panels[0].offsetLeft, behavior: 'smooth' });
+      }
+    }
     tabs.forEach((btn, n) => {
       btn.setAttribute('aria-selected', n === i);
       btn.tabIndex = n === i ? 0 : -1;
@@ -232,7 +247,7 @@ export default function decorate(block) {
     tablist.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
     if (focus) tab.focus({ preventScroll: true });
   };
-  const current = () => Math.max(0, panels.findIndex((p) => p.getAttribute('aria-hidden') === 'false'));
+  const current = () => active;
 
   rows.forEach((row, i) => {
     const id = `tabpanel-${tabBlockCnt}-tab-${i + 1}`;
@@ -287,11 +302,12 @@ export default function decorate(block) {
   prev.innerHTML = ARROW_ICON;
   next.innerHTML = ARROW_ICON;
   controls.append(prev, next);
-  stage.append(...panels, controls);
+  track.append(...panels);
+  stage.append(track, controls);
 
   block.replaceChildren(nav, stage);
   block.classList.add('is-autoplay');
-  loadPlayer(panels[0]);
+  activate(0, { scroll: false });
 
   tablist.addEventListener('click', (e) => {
     const tab = e.target.closest('[role="tab"]');
@@ -312,6 +328,20 @@ export default function decorate(block) {
   scrollNext.addEventListener('click', () => tablist.scrollBy({ left: tablist.clientWidth * 0.6, behavior: 'smooth' }));
   prev.addEventListener('click', () => activate(current() - 1));
   next.addEventListener('click', () => activate(current() + 1));
+
+  // carousel: a swipe makes the card snapped to the start the current one
+  let swipeTimer;
+  track.addEventListener('scroll', () => {
+    if (desktop.matches) return;
+    clearTimeout(swipeTimer);
+    swipeTimer = setTimeout(() => {
+      const start = panels[0].offsetLeft;
+      const offsets = panels.map((p) => Math.abs(p.offsetLeft - start - track.scrollLeft));
+      const nearest = offsets.indexOf(Math.min(...offsets));
+      if (nearest !== active) activate(nearest, { scroll: false });
+    }, 100);
+  }, { passive: true });
+  desktop.addEventListener('change', () => activate(active));
 
   // autoplay: the progress ring animation advances to the next product when it completes
   block.addEventListener('animationend', (e) => {
