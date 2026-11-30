@@ -221,5 +221,17 @@
         "valueType": "string"
       }
     ]
+  },
+  {
+    "id": "widget",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "source",
+        "label": "Widget",
+        "description": "Link to the widget, e.g. /widgets/name.html. Query parameters (?key=value) are passed to the widget as configuration."
+      }
+    ]
   }
 ]
