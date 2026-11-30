@@ -1,57 +1,172 @@
+/* full-bleed band: the source block spans the viewport (nr-fluid-container max-width 100%, no padding) */
+.tabs-image-toggle-container .tabs-image-toggle-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+/* source breakpoints: 768px (tablet), 1180px (desktopsm), 1280px / 1440px (type), 1632px (desktopxl) */
 .tabs-image-toggle {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
+  background-color: var(--nr-midnight);
+  background-image: url('https://newrelic.com/themes/custom/erno/assets/images/layout/section/bg-graph-paper-dark-full-optimized.webp');
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--nr-midnight);
 }
 
+/* image area: 16:9 stack, panels cross-fade */
 .tabs-image-toggle .tabs-image-toggle-panels {
+  position: relative;
+  display: grid;
   width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
 }
 
 .tabs-image-toggle .tabs-image-toggle-panel {
-  aspect-ratio: 16 / 9;
+  grid-area: 1 / 1;
+  min-height: 0;
   line-height: 0;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
 }
 
 .tabs-image-toggle .tabs-image-toggle-panel[aria-hidden='true'] {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .tabs-image-toggle .tabs-image-toggle-panel > div,
-.tabs-image-toggle .tabs-image-toggle-panel picture,
-.tabs-image-toggle .tabs-image-toggle-panel p {
+.tabs-image-toggle .tabs-image-toggle-panel p,
+.tabs-image-toggle .tabs-image-toggle-panel picture {
+  display: block;
   height: 100%;
   margin: 0;
 }
 
 .tabs-image-toggle .tabs-image-toggle-panel img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
+/* pill switch */
 .tabs-image-toggle .tabs-image-toggle-list {
-  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 4px;
-  padding: 4px;
-  border: 1px solid currentcolor;
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  margin: 0 16px 12px;
+  padding: 6px;
+  border: 1px solid rgb(229 228 216 / 12%);
   border-radius: 999px;
+  background-color: var(--nr-midnight);
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.tabs-image-toggle .tabs-image-toggle-list::-webkit-scrollbar {
+  display: none;
 }
 
 .tabs-image-toggle .tabs-image-toggle-tab {
+  flex-shrink: 0;
+  height: auto;
+  min-height: 48px;
   margin: 0;
-  padding: 8px 20px;
+  padding: 14px 20px;
   border: 0;
-  border-radius: 999px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  line-height: 1.2;
+  border-radius: 64px;
+  background-color: transparent;
+  color: var(--nr-sand);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 500;
+  font-feature-settings: 'calt' 0;
+  font-variation-settings: 'opsz' 14;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
   cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .tabs-image-toggle .tabs-image-toggle-tab[aria-selected='true'] {
-  outline: 1px solid currentcolor;
-  cursor: default;
+  background-color: rgb(21 27 32);
+}
+
+.tabs-image-toggle .tabs-image-toggle-tab:focus-visible {
+  outline: 2px solid var(--nr-sand);
+  outline-offset: 2px;
+}
+
+@media (width >= 768px) {
+  .tabs-image-toggle .tabs-image-toggle-tab {
+    min-height: 56px;
+    padding: 16px 24px;
+  }
+}
+
+/* desktop: fixed 770px image band, pill overlaid at the bottom */
+@media (width >= 1180px) {
+  .tabs-image-toggle {
+    gap: 72px;
+  }
+
+  .tabs-image-toggle .tabs-image-toggle-panels {
+    height: 770px;
+    aspect-ratio: auto;
+  }
+
+  .tabs-image-toggle .tabs-image-toggle-panel img {
+    object-fit: cover;
+  }
+
+  .tabs-image-toggle .tabs-image-toggle-list {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    max-width: none;
+    margin: 0;
+    overflow: visible;
+    transform: translateX(-50%);
+  }
+
+  .tabs-image-toggle .tabs-image-toggle-tab {
+    height: 72px;
+    min-height: 0;
+    padding: 24px 38px;
+    border-radius: 999px;
+  }
+}
+
+@media (width >= 1280px) {
+  .tabs-image-toggle .tabs-image-toggle-tab {
+    font-size: 16px;
+    line-height: 1.375;
+  }
+}
+
+@media (width >= 1440px) {
+  .tabs-image-toggle .tabs-image-toggle-tab {
+    font-size: 18px;
+    line-height: 1.333;
+  }
+}
+
+@media (width >= 1632px) {
+  .tabs-image-toggle .tabs-image-toggle-panels {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }

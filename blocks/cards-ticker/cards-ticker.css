@@ -1,5 +1,20 @@
+/* cards-ticker: values measured from newrelic.com .p29-text-carousel */
+
+/* full-bleed band: cancel the section's inline padding (source container has none) */
 .cards-ticker {
+  margin-inline: calc(-1 * var(--content-padding));
+
+  /* source adds a 24px item margin below 992px, giving a 121px band on mobile */
+  padding: 36px 0 60px;
   overflow: hidden;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: var(--body-letter-spacing);
+  font-feature-settings: "calt" 0;
+  font-variation-settings: "opsz" 14;
 }
 
 .cards-ticker .cards-ticker-track {
@@ -7,45 +22,72 @@
   width: max-content;
 }
 
+/* one list = one loop period, so -50% lands exactly on the clone; ~41px/s like the source */
 .cards-ticker.is-animated .cards-ticker-track {
-  animation: cards-ticker-scroll 45s linear infinite;
+  animation: cards-ticker-scroll 52s linear infinite;
+  will-change: transform;
 }
 
-.cards-ticker.is-animated:hover .cards-ticker-track {
+.cards-ticker.is-animated:hover .cards-ticker-track,
+.cards-ticker.is-animated:focus-within .cards-ticker-track {
   animation-play-state: paused;
 }
 
 .cards-ticker .cards-ticker-list {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  list-style: none;
+  gap: 24px;
   margin: 0;
-  padding: 0;
+
+  /* trailing gap so the seam between list and clone matches the item gap */
+  padding: 0 24px 0 0;
+  list-style: none;
 }
 
 .cards-ticker .cards-ticker-item {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
   white-space: nowrap;
 }
 
 .cards-ticker .cards-ticker-icon {
   flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
   line-height: 0;
 }
 
+.cards-ticker .cards-ticker-icon p,
+.cards-ticker .cards-ticker-icon picture {
+  display: block;
+  margin: 0;
+}
+
 .cards-ticker .cards-ticker-icon img {
-  width: 20px;
-  height: 20px;
+  display: block;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
 }
 
-.cards-ticker .cards-ticker-label > * {
+.cards-ticker .cards-ticker-label p,
+.cards-ticker .cards-ticker-label h1,
+.cards-ticker .cards-ticker-label h2,
+.cards-ticker .cards-ticker-label h3,
+.cards-ticker .cards-ticker-label h4,
+.cards-ticker .cards-ticker-label h5,
+.cards-ticker .cards-ticker-label h6 {
   margin: 0;
+  font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 @keyframes cards-ticker-scroll {
@@ -53,12 +95,47 @@
   to { transform: translateX(-50%); }
 }
 
+@media (width >= 992px) {
+  .cards-ticker {
+    padding: 36px 0;
+  }
+}
+
+@media (width >= 1280px) {
+  .cards-ticker {
+    font-size: 16px;
+    line-height: 1.375;
+  }
+
+  .cards-ticker.is-animated .cards-ticker-track {
+    animation-duration: 43s;
+  }
+}
+
+@media (width >= 1440px) {
+  .cards-ticker {
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+  }
+
+  .cards-ticker.is-animated .cards-ticker-track {
+    animation-duration: 48s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cards-ticker.is-animated .cards-ticker-track {
     animation: none;
   }
 
+  /* no motion: let users scroll the strip manually instead */
   .cards-ticker {
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* the clone only exists for the loop */
+  .cards-ticker.is-animated .cards-ticker-list[aria-hidden="true"] {
+    display: none;
   }
 }
