@@ -1,0 +1,411 @@
+/* tabs-product-video: product tour, values measured from newrelic.com (r22-tabbed-content) */
+
+/* the block bleeds to the section edges like the source band */
+.tabs-product-video {
+  margin-inline: calc(-1 * var(--content-padding));
+  padding: 0 20px;
+  background-color: var(--nr-midnight);
+}
+
+/* tab strip: desktop only (mobile steps through products with the arrows) */
+.tabs-product-video .tabs-product-video-nav {
+  display: none;
+}
+
+.tabs-product-video .tabs-product-video-list {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs-product-video .tabs-product-video-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-product-video .tabs-product-video-tab {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: 64px;
+  margin: 0;
+  border: 0;
+  border-radius: 9999px 9999px 0 0;
+  padding: 22px 64px;
+  background: none;
+  color: inherit;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabs-product-video .tabs-product-video-tab[aria-selected='true'] {
+  background-color: var(--nr-black);
+  cursor: default;
+}
+
+.tabs-product-video .tabs-product-video-tab:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+
+.tabs-product-video .tabs-product-video-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 74px;
+  height: 58px;
+  margin: 0;
+  border: 1px solid var(--nr-midnight);
+  border-radius: 0;
+  padding: 0;
+  background-color: #151b20;
+  color: inherit;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.15s;
+}
+
+.tabs-product-video .tabs-product-video-arrow-prev {
+  left: 16px;
+}
+
+.tabs-product-video .tabs-product-video-arrow-next {
+  right: 16px;
+}
+
+.tabs-product-video .tabs-product-video-arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid currentcolor;
+  border-bottom: 0;
+  border-left: 0;
+}
+
+.tabs-product-video .tabs-product-video-arrow-prev::after {
+  left: 26px;
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.tabs-product-video .tabs-product-video-arrow-next::after {
+  right: 26px;
+  transform: translate(50%, -50%) rotate(45deg);
+}
+
+.tabs-product-video.is-scroll-start .tabs-product-video-arrow-prev,
+.tabs-product-video.is-scroll-end .tabs-product-video-arrow-next {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* panels share one grid cell so the stage keeps the tallest card's height (source carousel) */
+.tabs-product-video .tabs-product-video-panels {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tabs-product-video .tabs-product-video-panel {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.tabs-product-video .tabs-product-video-panel[aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.tabs-product-video .tabs-product-video-media {
+  position: relative;
+  min-height: 250px;
+  background-color: var(--nr-midnight);
+  overflow: hidden;
+}
+
+.tabs-product-video .tabs-product-video-player {
+  position: relative;
+  min-height: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.tabs-product-video .tabs-product-video-player iframe,
+.tabs-product-video .tabs-product-video-player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.tabs-product-video .tabs-product-video-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* detail card */
+.tabs-product-video .tabs-product-video-details {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 16px 16px;
+  background-color: var(--nr-sand-light);
+  color: var(--nr-midnight);
+  font-size: 20px;
+  line-height: 25px;
+}
+
+.tabs-product-video .tabs-product-video-details > div:not(.tabs-product-video-progress) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.tabs-product-video .tabs-product-video-details h3 {
+  margin: 0 0 8px;
+  font-family: var(--body-font-family);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 34.88px;
+  letter-spacing: -2.5px;
+}
+
+.tabs-product-video .tabs-product-video-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 auto;
+  padding: 0 0 16px;
+  list-style: none;
+}
+
+.tabs-product-video .tabs-product-video-tags li {
+  border: 1px solid rgb(8 15 17 / 16%);
+  border-radius: 4px;
+  padding: 4px;
+  font-family: var(--mono-font-family);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabs-product-video .tabs-product-video-details p {
+  margin: 0;
+  color: rgb(8 15 17 / 60%);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 25px;
+  letter-spacing: -1px;
+}
+
+.tabs-product-video .tabs-product-video-lead {
+  color: var(--nr-midnight);
+  font-weight: 600;
+}
+
+.tabs-product-video .tabs-product-video-details p.button-wrapper {
+  margin-top: 20px;
+}
+
+main .tabs-product-video .tabs-product-video-details a.button:any-link {
+  width: 100%;
+}
+
+/* the card is light: the CTA keeps the light-surface outline even inside a dark section */
+main .tabs-product-video .tabs-product-video-details a.button.secondary {
+  border-color: rgb(8 15 17 / 55%);
+  background-color: rgb(8 15 17 / 8%);
+  color: var(--nr-midnight);
+}
+
+main .tabs-product-video .tabs-product-video-details a.button.secondary:hover,
+main .tabs-product-video .tabs-product-video-details a.button.secondary:focus-visible {
+  background-color: rgb(8 15 17 / 16%);
+  color: var(--nr-midnight);
+}
+
+/* autoplay progress ring (desktop only; its animation end advances the tab) */
+.tabs-product-video .tabs-product-video-progress {
+  display: none;
+}
+
+.tabs-product-video .tabs-product-video-progress svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.tabs-product-video .tabs-product-video-progress circle {
+  fill: none;
+  stroke: var(--nr-midnight);
+  stroke-width: 4;
+}
+
+.tabs-product-video .tabs-product-video-progress-track {
+  stroke-opacity: 0.16;
+}
+
+.tabs-product-video .tabs-product-video-progress-bar {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.tabs-product-video.is-autoplay .tabs-product-video-panel[aria-hidden='false'] .tabs-product-video-progress-bar {
+  animation: tabs-product-video-progress var(--tabs-product-video-duration, 15s) linear forwards;
+}
+
+.tabs-product-video.is-autoplay.is-paused .tabs-product-video-panel .tabs-product-video-progress-bar {
+  animation-play-state: paused;
+}
+
+@keyframes tabs-product-video-progress {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-product-video.is-autoplay .tabs-product-video-panel[aria-hidden='false'] .tabs-product-video-progress-bar {
+    animation: none;
+  }
+}
+
+/* previous / next product arrows */
+.tabs-product-video .tabs-product-video-controls {
+  display: flex;
+  grid-row: 2;
+  gap: 4px;
+  padding: 20px 0;
+}
+
+.tabs-product-video .tabs-product-video-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background-color: var(--nr-black);
+  color: var(--nr-sand);
+  box-shadow: 0 4px 16px -16px rgb(0 0 0 / 25%);
+  cursor: pointer;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabs-product-video .tabs-product-video-control:hover {
+  opacity: 0.85;
+}
+
+.tabs-product-video .tabs-product-video-control svg {
+  display: block;
+}
+
+.tabs-product-video .tabs-product-video-control-prev svg {
+  transform: scaleX(-1);
+}
+
+@media (width >= 900px) {
+  .tabs-product-video {
+    padding: 0;
+    background-color: var(--nr-black);
+  }
+
+  .tabs-product-video .tabs-product-video-nav {
+    position: relative;
+    display: block;
+    height: 64px;
+    padding: 0 64px;
+    background-color: #151b20;
+    color: var(--nr-sand);
+  }
+
+  .tabs-product-video .tabs-product-video-panels {
+    padding: 64px;
+  }
+
+  .tabs-product-video .tabs-product-video-panel {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .tabs-product-video .tabs-product-video-media {
+    min-height: 500px;
+    box-shadow: 0 4px 30px 0 rgb(84 86 90 / 10%);
+  }
+
+  /* measured media box on the source: 875 x 670 (4:3 video plus its wrapper line box) */
+  .tabs-product-video .tabs-product-video-player {
+    aspect-ratio: 875 / 670;
+  }
+
+  .tabs-product-video .tabs-product-video-details {
+    padding: 48px;
+    line-height: 24px;
+  }
+
+  .tabs-product-video .tabs-product-video-details h3 {
+    margin-bottom: 32px;
+    padding-right: 60px;
+    font-size: 44px;
+    line-height: 44px;
+    letter-spacing: -3.25px;
+  }
+
+  .tabs-product-video .tabs-product-video-tags {
+    padding-bottom: 32px;
+  }
+
+  .tabs-product-video .tabs-product-video-tags li {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .tabs-product-video .tabs-product-video-details p {
+    line-height: 24px;
+  }
+
+  .tabs-product-video .tabs-product-video-details p.button-wrapper {
+    margin-top: 32px;
+  }
+
+  .tabs-product-video .tabs-product-video-progress {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    display: block;
+  }
+
+  /* arrows sit on the panel edges, just above its vertical center */
+  .tabs-product-video .tabs-product-video-controls {
+    position: absolute;
+    grid-row: auto;
+    inset: 64px 28px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .tabs-product-video .tabs-product-video-control {
+    pointer-events: auto;
+    transform: translateY(-11px);
+  }
+}

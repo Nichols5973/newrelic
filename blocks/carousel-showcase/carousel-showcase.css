@@ -1,0 +1,264 @@
+/*
+ * carousel-showcase: product-screenshot cards over a photo backdrop.
+ * Values measured from newrelic.com (.paragraph--type--p09-carousel.paragraph--banner-background).
+ * Cards flow right-to-left (the next card peeks in on the left), arrows sit bottom-left.
+ */
+
+/* backdrop + vertical frame (mobile: full-bleed, 600px tall) */
+.carousel-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  height: 600px;
+  margin-inline: calc(-1 * var(--content-padding));
+  padding: 24px 0;
+  overflow: hidden;
+  background:
+    linear-gradient(rgb(0 0 0 / 10%) 0%, rgb(0 0 0 / 30%) 100%),
+    url('https://newrelic.com/sites/default/files/styles/800w/public/2026-02/platform.jpg?itok=ypXsN53O') center / cover no-repeat,
+    var(--nr-midnight);
+  color: var(--nr-sand-light);
+}
+
+.carousel-showcase .carousel-showcase-slides-container {
+  position: relative;
+}
+
+.carousel-showcase .carousel-showcase-slides,
+.carousel-showcase .carousel-showcase-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* track: reversed flow, so slide 1 sits on the right and later slides peek in on the left */
+.carousel-showcase .carousel-showcase-slides {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 16px;
+  padding-left: 16px;
+  overflow: scroll hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  box-shadow: rgb(29 37 44 / 16%) 0 24px 24px -16px;
+}
+
+.carousel-showcase .carousel-showcase-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* card */
+.carousel-showcase .carousel-showcase-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 min(344px, calc(100% - 30px));
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 480px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 16px;
+  background: var(--nr-midnight);
+  box-shadow: rgb(29 37 44 / 24%) 0 8px 24px -12px;
+  backdrop-filter: blur(10px);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.carousel-showcase .carousel-showcase-slide:first-child {
+  margin-right: 16px;
+}
+
+.carousel-showcase .carousel-showcase-slide:last-child {
+  margin-left: 16px;
+}
+
+/* screenshot frame */
+.carousel-showcase .carousel-showcase-slide-image {
+  display: flex;
+  flex: 0 0 auto;
+  height: 198px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 30%);
+  line-height: 0;
+}
+
+.carousel-showcase .carousel-showcase-slide-image :is(p, picture, .prosemirror-editor, [contenteditable]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.carousel-showcase .carousel-showcase-slide-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* title + one-liner, bottom-aligned in a fixed text box */
+.carousel-showcase .carousel-showcase-slide-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  height: 166px;
+  margin-bottom: 24px;
+  padding: 16px;
+  overflow: hidden;
+  color: var(--nr-sand-light);
+}
+
+.carousel-showcase .carousel-showcase-slide-content :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: rgb(249 250 250 / 85%);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.carousel-showcase .carousel-showcase-slide-content p {
+  margin: 0;
+  color: rgb(249 250 250 / 85%);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  opacity: 0.66;
+}
+
+.carousel-showcase .carousel-showcase-slide-content a:any-link {
+  color: inherit;
+}
+
+/* arrows: bottom-left, next (left arrow) first */
+.carousel-showcase .carousel-showcase-controls {
+  position: relative;
+  top: 25px;
+  display: flex;
+  gap: 4px;
+  padding-left: 16px;
+}
+
+.carousel-showcase .carousel-showcase-controls nav {
+  display: none;
+}
+
+.carousel-showcase .carousel-showcase-prev,
+.carousel-showcase .carousel-showcase-next {
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 66px;
+  height: 66px;
+  margin: -16px 0 0;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  background: var(--nr-midnight);
+  box-shadow: rgb(29 37 44 / 24%) 0 8px 24px -12px;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.carousel-showcase .carousel-showcase-prev::after,
+.carousel-showcase .carousel-showcase-next::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--nr-sand);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M47 35.625L38.5 41.625V36.625H27V34.625H38.5V29.625L47 35.625Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.carousel-showcase .carousel-showcase-next::after {
+  transform: scaleX(-1);
+}
+
+.carousel-showcase .carousel-showcase-prev:focus-visible,
+.carousel-showcase .carousel-showcase-next:focus-visible {
+  outline: 2px solid var(--nr-green);
+  outline-offset: 2px;
+}
+
+.carousel-showcase .carousel-showcase-indicators {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-showcase .carousel-showcase-indicator button {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+
+@media (width >= 768px) {
+  .carousel-showcase {
+    height: 640px;
+    padding: 60px 0;
+  }
+
+  .carousel-showcase .carousel-showcase-slide {
+    flex-basis: min(480px, calc(100% - 72px));
+  }
+
+  .carousel-showcase .carousel-showcase-slide-image {
+    height: 288px;
+  }
+
+  .carousel-showcase .carousel-showcase-slide-content {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 0;
+
+    /* source: 8px + 96px headline gutter on a 480px card (334px text); shrink it on narrower cards */
+    padding: 16px clamp(8px, calc(100% - 342px), 104px) 16px 8px;
+  }
+}
+
+@media (width >= 900px) {
+  .carousel-showcase {
+    justify-content: flex-end;
+    height: 900px;
+    margin-inline: 0;
+    padding: 64px 0;
+    border-radius: 16px 0 0;
+  }
+
+  .carousel-showcase .carousel-showcase-slide {
+    height: 512px;
+  }
+
+  .carousel-showcase .carousel-showcase-controls {
+    top: 40px;
+  }
+}
+
+@media (width >= 1280px) {
+  .carousel-showcase .carousel-showcase-slide-content :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 16px;
+    line-height: 1.375;
+  }
+
+  .carousel-showcase .carousel-showcase-slide-content p {
+    line-height: 1.333;
+  }
+}
+
+@media (width >= 1440px) {
+  .carousel-showcase .carousel-showcase-slide-content :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 18px;
+    line-height: 1.333;
+  }
+}

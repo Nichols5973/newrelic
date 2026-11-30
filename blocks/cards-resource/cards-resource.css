@@ -1,0 +1,117 @@
+.cards-resource .cards-resource-list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-resource .cards-resource-list::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-resource .cards-resource-card {
+  flex: 0 0 85%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid currentcolor;
+  scroll-snap-align: start;
+}
+
+.cards-resource .cards-resource-card-image {
+  position: relative;
+  line-height: 0;
+}
+
+.cards-resource .cards-resource-card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.cards-resource .cards-resource-card-image .cards-resource-type {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 4px 8px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.cards-resource .cards-resource-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cards-resource .cards-resource-card-body > * {
+  margin: 0;
+}
+
+.cards-resource .cards-resource-tag {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 4px 8px;
+  border: 1px solid currentcolor;
+  text-transform: uppercase;
+}
+
+.cards-resource .cards-resource-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.cards-resource .cards-resource-prev,
+.cards-resource .cards-resource-next {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.cards-resource .cards-resource-prev:disabled,
+.cards-resource .cards-resource-next:disabled {
+  opacity: 0.4;
+}
+
+.cards-resource .cards-resource-prev::after,
+.cards-resource .cards-resource-next::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 2px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentcolor;
+  border-bottom: 0;
+  border-left: 0;
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.cards-resource .cards-resource-next::after {
+  left: calc(50% - 2px);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@media (width >= 600px) {
+  .cards-resource .cards-resource-card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-resource .cards-resource-card {
+    flex-basis: calc((100% - 48px) / 2.5);
+  }
+}

@@ -1,0 +1,64 @@
+.cards-ticker {
+  overflow: hidden;
+}
+
+.cards-ticker .cards-ticker-track {
+  display: flex;
+  width: max-content;
+}
+
+.cards-ticker.is-animated .cards-ticker-track {
+  animation: cards-ticker-scroll 45s linear infinite;
+}
+
+.cards-ticker.is-animated:hover .cards-ticker-track {
+  animation-play-state: paused;
+}
+
+.cards-ticker .cards-ticker-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cards-ticker .cards-ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  white-space: nowrap;
+}
+
+.cards-ticker .cards-ticker-icon {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.cards-ticker .cards-ticker-icon img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.cards-ticker .cards-ticker-label > * {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+@keyframes cards-ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-ticker.is-animated .cards-ticker-track {
+    animation: none;
+  }
+
+  .cards-ticker {
+    overflow-x: auto;
+  }
+}

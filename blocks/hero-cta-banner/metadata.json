@@ -1,0 +1,23 @@
+{
+  "variantName": "hero-cta-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Closing call-to-action banner with a textured background, large two-line display heading, subtext and button",
+    "description": "New variant: closing CTA banner with textured background, oversized display text split left (highlighted) and right, subtext and button on one row. Not a top-of-page hero."
+  },
+  "contentPattern": {
+    "structure": "row 1 = background image (+ alt); row 2 = display heading (lines split with a line break, first line highlighted), subtext paragraph, CTA link",
+    "rows": "Row 1: background image; row 2: text",
+    "cells": [
+      "image (+ imageAlt)",
+      "text (richtext): heading, subheading, CTA"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Closing call-to-action banner with a textured background, large two-line display heading, subtext and button.",
+  "reuseGuidance": "Split the display heading into lines with a line break (or use two headings); the first line gets the highlight treatment. Not a top-of-page hero.",
+  "sourceUrl": "https://newrelic.com/",
+  "sectionMetadata": {}
+}

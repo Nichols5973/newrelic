@@ -1,0 +1,214 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://newrelic.com/"
+      ],
+      "representativeUrl": "https://newrelic.com/",
+      "description": "New Relic homepage",
+      "blocks": [
+        {
+          "name": "carousel-showcase",
+          "instances": [
+            "#main-content > article > div.view--home_page_banner .paragraph--type--p09-carousel",
+            ".paragraph--type--p09-carousel"
+          ]
+        },
+        {
+          "name": "cards-logo-marquee",
+          "instances": [
+            "#main-content > article > div.bg-nr-midnight:nth-child(2) .js-p06-logo-carousel",
+            ".p06-v2-logo-pool .js-p06-logo-carousel"
+          ]
+        },
+        {
+          "name": "tabs-product-video",
+          "instances": [
+            "#main-content > article > div.r22-tabbed-content .js-drawers",
+            ".r22-tabbed-content .js-drawers"
+          ]
+        },
+        {
+          "name": "tabs-image-toggle",
+          "instances": [
+            "#main-content > article > div.section--bg-graph-paper-dark-full .p28-image-comparison",
+            ".p28-image-comparison"
+          ]
+        },
+        {
+          "name": "cards-feature",
+          "instances": [
+            "#main-content > article > div.bg-nr-midnight:nth-child(12) .row--columns-3",
+            ".r01-layout > .row--columns-3"
+          ]
+        },
+        {
+          "name": "cards-resource",
+          "instances": [
+            "#main-content > article > div:nth-child(13) .view-content > .js-vanilla-carousel",
+            ".view-content > .js-vanilla-carousel"
+          ]
+        },
+        {
+          "name": "hero-cta-banner",
+          "instances": [
+            "#main-content > article > div.section--bg-image"
+          ]
+        },
+        {
+          "name": "cards-ticker",
+          "instances": [
+            "#main-content > article > div:nth-child(15) .p29-text-carousel",
+            ".p29-text-carousel"
+          ]
+        }
+      ],
+      "urlPattern": "/",
+      "sections": [
+        {
+          "id": "s1",
+          "name": "Hero: headline with product carousel",
+          "selector": [
+            "#main-content > article > div.view--home_page_banner"
+          ],
+          "style": "split",
+          "blocks": [
+            "carousel-showcase"
+          ],
+          "defaultContent": [
+            "#main-content > article > div.view--home_page_banner .column--index-1 .p02-text"
+          ]
+        },
+        {
+          "id": "s2",
+          "name": "Trusted by customer logos",
+          "selector": [
+            "#main-content > article > div.bg-nr-midnight:nth-child(2)"
+          ],
+          "style": "dark, split",
+          "blocks": [
+            "cards-logo-marquee"
+          ],
+          "defaultContent": [
+            "#main-content > article > div.bg-nr-midnight:nth-child(2) .p06-v2-logo-pool__caption"
+          ]
+        },
+        {
+          "id": "s3",
+          "name": "Platform toolkit intro",
+          "selector": [
+            "#main-content > article > div.bg-nr-black.view--section_header"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > article > div.bg-nr-black.view--section_header .p02-text"
+          ]
+        },
+        {
+          "id": "s4",
+          "name": "Product tabs with video",
+          "selector": [
+            "#main-content > article > div.r22-tabbed-content"
+          ],
+          "style": "black",
+          "blocks": [
+            "tabs-product-video"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s5",
+          "name": "IDC MarketScape banner",
+          "selector": [
+            "#main-content > article > div.bg-nr-sky"
+          ],
+          "style": "light-blue",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > article > div.bg-nr-sky .p02-text"
+          ]
+        },
+        {
+          "id": "s6",
+          "name": "AI observability intro",
+          "selector": [
+            "#main-content > article > div.section-wrapper.bg-nr-black"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > article > div.section-wrapper.bg-nr-black .p02-text"
+          ]
+        },
+        {
+          "id": "s7",
+          "name": "With New Relic vs Other Tools image toggle",
+          "selector": [
+            "#main-content > article > div.section--bg-graph-paper-dark-full"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-image-toggle"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s8",
+          "name": "AI benefits",
+          "selector": [
+            "#main-content > article > div.bg-nr-midnight:nth-child(12)"
+          ],
+          "style": "dark",
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s9",
+          "name": "Observability resources",
+          "selector": [
+            "#main-content > article > div:nth-child(13)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-resource"
+          ],
+          "defaultContent": [
+            "#main-content > article > div:nth-child(13) .p02-text",
+            "#main-content > article > div:nth-child(13) .js-vanilla-carousel a.slide[href=\"/resources\"]"
+          ]
+        },
+        {
+          "id": "s10",
+          "name": "More ship, less wreck CTA",
+          "selector": [
+            "#main-content > article > div.section--bg-image"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-cta-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s11",
+          "name": "Capabilities ticker",
+          "selector": [
+            "#main-content > article > div:nth-child(15)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-ticker"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "xwalk"
+  }
+}

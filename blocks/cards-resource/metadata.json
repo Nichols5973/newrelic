@@ -1,0 +1,24 @@
+{
+  "variantName": "cards-resource",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Horizontally scrolling resource cards (reports, ebooks, whitepapers) with arrows",
+    "description": "New variant: 16:9 illustration with a black type badge overlay, title, outlined category chip, bottom rule, horizontal scroll with arrow buttons."
+  },
+  "contentPattern": {
+    "structure": "cell 1 = illustration image (+ alt); cell 2 = type label paragraph, title heading linked to the resource, category tag paragraph",
+    "rows": "One row per card",
+    "cells": [
+      "image (+ imageAlt)",
+      "text (richtext): title, description, optional CTA"
+    ],
+    "perVariant": "image = illustration; text = type label (p), title linked to detail page (heading), category tag (p)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Horizontally scrolling resource cards (reports, ebooks, whitepapers) with arrows.",
+  "reuseGuidance": "Body order: type label paragraph, linked title heading, category tag paragraph. Any part may be omitted.",
+  "sourceUrl": "https://newrelic.com/",
+  "sectionMetadata": {}
+}

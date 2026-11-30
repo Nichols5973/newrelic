@@ -1,0 +1,89 @@
+/*
+ * New Relic brand tokens, measured from https://newrelic.com/ (computed styles).
+ * styles.css imports this file; blocks reference these custom properties.
+ */
+
+:root {
+  /* palette */
+  --nr-midnight: #080f11;
+  --nr-black: #000;
+  --nr-sand: #e5e4d8;
+  --nr-sand-light: #f1f0e4;
+  --nr-green: #1ce783;
+  --nr-green-light: #aaf2ce;
+  --nr-sky: #a3e5e5;
+  --nr-ember: #ff8a4c;
+  --nr-gray-dark: #383f45;
+
+  /* semantic colors */
+  --background-color: var(--nr-sand);
+  --text-color: var(--nr-midnight);
+  --text-color-inverse: var(--nr-sand-light);
+  --link-color: var(--nr-midnight);
+  --link-hover-color: var(--nr-midnight);
+  --light-color: var(--nr-sand-light);
+  --dark-color: var(--nr-midnight);
+  --accent-color: var(--nr-green);
+  --accent-hover-color: var(--nr-green-light);
+
+  /* fonts */
+  --body-font-family: inter, inter-fallback, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, arial, sans-serif;
+  --heading-font-family: 'Mona Sans', mona-sans-fallback, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, arial, sans-serif;
+  --mono-font-family: 'Geist Mono', ui-monospace, sfmono-regular, menlo, monospace;
+
+  /* body sizes (mobile) */
+  --body-font-size-l: 22px;
+  --body-font-size-m: 18px;
+  --body-font-size-s: 15px;
+  --body-font-size-xs: 13px;
+  --body-line-height: 1.333;
+  --body-letter-spacing: -0.5px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 60px;
+  --heading-font-size-xl: 44px;
+  --heading-font-size-l: 26px;
+  --heading-font-size-m: 24px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 18px;
+
+  /* display headline (H1, hero banners) */
+  --display-font-weight: 864;
+  --display-font-stretch: 75%;
+  --display-line-height: 0.8;
+  --display-letter-spacing: -1.75px;
+
+  /* buttons */
+  --button-height: 64px;
+  --button-radius: 36px;
+  --button-padding-inline: 31px;
+  --button-font-size: 20px;
+
+  /* layout */
+  --content-max-width: 1632px;
+  --content-padding: 20px;
+  --section-padding: 48px;
+  --nav-height: 78px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --body-font-size-l: 21px;
+    --body-font-size-m: 18px;
+    --body-font-size-s: 15px;
+    --body-font-size-xs: 13px;
+
+    /* 132px at the source's 1440px layout; scales down so it never runs into the hero carousel */
+    --heading-font-size-xxl: clamp(60px, 9.17vw, 132px);
+    --heading-font-size-xl: 56px;
+    --heading-font-size-l: 44px;
+    --heading-font-size-m: 28px;
+    --heading-font-size-s: 24px;
+    --heading-font-size-xs: 18px;
+    --display-letter-spacing: -4px;
+    --display-line-height: 0.818;
+    --button-font-size: 18px;
+    --content-padding: 32px;
+    --section-padding: 96px;
+  }
+}

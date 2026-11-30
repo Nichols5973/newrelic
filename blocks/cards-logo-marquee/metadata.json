@@ -1,0 +1,29 @@
+{
+  "variantName": "cards-logo-marquee",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Customer logo strip that scrolls continuously, each logo with a short industry label",
+    "description": "New variant: logo image above a monospace label, dashed grid dividers, auto-scrolling marquee. Author each logo once (source duplicates the set 3x for the loop)."
+  },
+  "contentPattern": {
+    "structure": "cell 1 = logo image (+ alt); cell 2 = industry label text",
+    "rows": "One row per card",
+    "cells": [
+      "image (+ imageAlt)",
+      "text (richtext): title, description, optional CTA"
+    ],
+    "perVariant": "image = logo; text = industry label"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Customer logo strip that scrolls continuously, each logo with a short industry label.",
+  "reuseGuidance": "Author each logo once; the block clones the list for the loop. For static icon features use cards-feature.",
+  "sourceUrl": "https://newrelic.com/",
+  "sectionMetadata": {
+    "style": [
+      "dark",
+      "split"
+    ]
+  }
+}

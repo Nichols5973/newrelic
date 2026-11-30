@@ -1,0 +1,25 @@
+{
+  "variantName": "tabs-image-toggle",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Two- or few-state image comparison switched with a pill toggle below the image",
+    "description": "New variant: labels render as a centered pill switch below a single 16:9 image area; panels hold only an image. Differs from tabs-product-video in structure and density."
+  },
+  "contentPattern": {
+    "structure": "cell 1 = tab label (title); cell 2 = one image (+ alt)",
+    "rows": "One row per tab",
+    "cells": [
+      "tab label",
+      "tab content (headings, links, images, richtext)"
+    ],
+    "perVariant": "content = one image",
+    "note": "Tabs is a library block, not yet in this project's blocks/ (needs an XWalk model at generation time)."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Two- or few-state image comparison switched with a pill toggle below the image.",
+  "reuseGuidance": "Panels hold one image only. For rich panels use tabs-product-video.",
+  "sourceUrl": "https://newrelic.com/",
+  "sectionMetadata": {}
+}

@@ -1,0 +1,74 @@
+.hero-cta-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 24px;
+}
+
+.hero-cta-banner .hero-cta-banner-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  line-height: 0;
+}
+
+.hero-cta-banner .hero-cta-banner-background picture,
+.hero-cta-banner .hero-cta-banner-background p {
+  display: block;
+  height: 100%;
+  margin: 0;
+}
+
+.hero-cta-banner .hero-cta-banner-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-cta-banner .hero-cta-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-cta-banner .hero-cta-banner-title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.hero-cta-banner .hero-cta-banner-line {
+  display: block;
+}
+
+.hero-cta-banner .hero-cta-banner-line:not(:first-child) {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.hero-cta-banner .hero-cta-banner-line-highlight {
+  align-self: flex-start;
+}
+
+.hero-cta-banner .hero-cta-banner-footer {
+  display: flex;
+  flex-flow: column wrap;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.hero-cta-banner .hero-cta-banner-footer > * {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .hero-cta-banner {
+    padding: 80px 32px;
+  }
+
+  .hero-cta-banner .hero-cta-banner-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

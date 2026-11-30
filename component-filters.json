@@ -10,19 +10,57 @@
     "components": [
       "button",
       "cards",
+      "cards-feature",
+      "cards-logo-marquee",
+      "cards-resource",
+      "cards-ticker",
+      "carousel-showcase",
       "columns",
       "fragment",
       "hero",
+      "hero-cta-banner",
       "image",
+      "tabs-image-toggle",
+      "tabs-product-video",
       "text",
       "title",
       "widget"
     ]
   },
   {
+    "id": "cards-feature",
+    "components": [
+      "cards-feature-item"
+    ]
+  },
+  {
+    "id": "cards-logo-marquee",
+    "components": [
+      "cards-logo-marquee-item"
+    ]
+  },
+  {
+    "id": "cards-resource",
+    "components": [
+      "cards-resource-item"
+    ]
+  },
+  {
+    "id": "cards-ticker",
+    "components": [
+      "cards-ticker-item"
+    ]
+  },
+  {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "carousel-showcase",
+    "components": [
+      "carousel-showcase-item"
     ]
   },
   {
@@ -38,6 +76,18 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "tabs-image-toggle",
+    "components": [
+      "tabs-image-toggle-item"
+    ]
+  },
+  {
+    "id": "tabs-product-video",
+    "components": [
+      "tabs-product-video-item"
     ]
   }
 ]

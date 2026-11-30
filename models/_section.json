@@ -33,6 +33,22 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Dark",
+              "value": "dark"
+            },
+            {
+              "name": "Black",
+              "value": "black"
+            },
+            {
+              "name": "Light Blue",
+              "value": "light-blue"
+            },
+            {
+              "name": "Split (text beside block)",
+              "value": "split"
             }
           ]
         }
@@ -45,10 +61,18 @@
       "components": [
         "button",
         "cards",
+        "cards-feature",
+        "cards-logo-marquee",
+        "cards-resource",
+        "cards-ticker",
+        "carousel-showcase",
         "columns",
         "fragment",
         "hero",
+        "hero-cta-banner",
         "image",
+        "tabs-image-toggle",
+        "tabs-product-video",
         "text",
         "title",
         "widget"

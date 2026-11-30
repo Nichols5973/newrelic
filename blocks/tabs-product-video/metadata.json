@@ -1,0 +1,29 @@
+{
+  "variantName": "tabs-product-video",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Product tour: one tab per product, each with a video, title, tag list, description and CTA",
+    "description": "New variant: charcoal tab bar with arrows; each panel is a large video left and a sand detail card right (title, tag chips, description, outlined CTA). Wistia media IDs come from wistia_async_* classes; the embed URL form above is an assumption to confirm during import. Video is authored as a link in the panel (no poster image found on the page)."
+  },
+  "contentPattern": {
+    "structure": "cell 1 = tab label (title); cell 2 = video link, heading, optional fallback image, rich text with a tag list (ul), description paragraph and CTA link",
+    "rows": "One row per tab",
+    "cells": [
+      "tab label",
+      "tab content (headings, links, images, richtext)"
+    ],
+    "perVariant": "content = video link, heading title, tag list, description paragraph, CTA link",
+    "note": "Tabs is a library block, not yet in this project's blocks/ (needs an XWalk model at generation time)."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Product tour: one tab per product, each with a video, title, tag list, description and CTA.",
+  "reuseGuidance": "Put the video link first in the panel content; without one, the first image is used as the media.",
+  "sourceUrl": "https://newrelic.com/",
+  "sectionMetadata": {
+    "style": [
+      "black"
+    ]
+  }
+}

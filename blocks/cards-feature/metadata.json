@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-feature",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Row of short benefits, each with a small icon, bold title and description",
+    "description": "New variant: small icon in a square tile, bold title, muted description, vertical rule between items, no card chrome."
+  },
+  "contentPattern": {
+    "structure": "cell 1 = icon image (+ alt); cell 2 = bold title (heading or strong) and description",
+    "rows": "One row per card",
+    "cells": [
+      "image (+ imageAlt)",
+      "text (richtext): title, description, optional CTA"
+    ],
+    "perVariant": "image = icon; text = bold title + description"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Row of short benefits, each with a small icon, bold title and description.",
+  "reuseGuidance": "Keep text short (title + one sentence). For logos use cards-logo-marquee; for linked resources use cards-resource.",
+  "sourceUrl": "https://newrelic.com/",
+  "sectionMetadata": {
+    "style": [
+      "dark"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variantName": "carousel-showcase",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Product screenshot slides inside a split hero section (headline on one side, slides on the other)",
+    "description": "New variant: compact product-screenshot slides with title and one-line description over a full-bleed photo backdrop, arrows bottom-left. No existing carousel variant."
+  },
+  "contentPattern": {
+    "structure": "cell 1 = slide image (media_image + alt); cell 2 = heading title, one-line description, optional CTA link (content_text)",
+    "rows": "One row per slide",
+    "cells": [
+      "media_image (+ media_imageAlt)",
+      "content_text: title as heading, description, optional CTA"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Product screenshot slides inside a split hero section (headline on one side, slides on the other).",
+  "reuseGuidance": "Use for 2+ compact slides with an image, a short heading and a one-line description. Use carousel-style full-bleed promos elsewhere.",
+  "sourceUrl": "https://newrelic.com/",
+  "sectionMetadata": {
+    "style": [
+      "split"
+    ]
+  }
+}

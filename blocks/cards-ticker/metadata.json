@@ -1,0 +1,24 @@
+{
+  "variantName": "cards-ticker",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Single-line ticker of capabilities, each an inline icon and short label, scrolling continuously",
+    "description": "New variant: single-line inline icon + short label, continuous horizontal scroll, no card chrome. Visually distinct from cards-logo-marquee (stacked logo over label in a grid)."
+  },
+  "contentPattern": {
+    "structure": "cell 1 = icon image (+ alt); cell 2 = short label",
+    "rows": "One row per card",
+    "cells": [
+      "image (+ imageAlt)",
+      "text (richtext): title, description, optional CTA"
+    ],
+    "perVariant": "image = icon; text = label"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Single-line ticker of capabilities, each an inline icon and short label, scrolling continuously.",
+  "reuseGuidance": "Keep labels to one short line. For stacked logos with labels use cards-logo-marquee.",
+  "sourceUrl": "https://newrelic.com/",
+  "sectionMetadata": {}
+}
